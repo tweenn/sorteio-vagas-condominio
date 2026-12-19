@@ -2,7 +2,8 @@ import embaralhador from './embaralhador';
 
 import {
 	vagasCobertas,
-	vagasDescobertas
+	vagasDescobertas,
+	vagasPne,
 } from './processador-de-regras';
 
 export default () => {
@@ -13,6 +14,18 @@ export default () => {
 		moradoresSorteados,
 		vagasProcessadas
 	} = embaralhador(500);
+
+	let resultadoVagasPne = vagasPne(
+		vagasEmbaralhadas,
+		regrasEmbaralhadas,
+		vagasOcupadas,
+		moradoresSorteados,
+		vagasProcessadas
+	);
+
+	vagasOcupadas = resultadoVagasPne.vagasOcupadas;
+	moradoresSorteados = resultadoVagasPne.moradoresSorteados;
+	vagasProcessadas = resultadoVagasPne.vagasProcessadas;
 
 	let resultadoVagasDescobertas = vagasDescobertas(
 		vagasEmbaralhadas,
@@ -41,6 +54,5 @@ export default () => {
 	console.log(vagasOcupadas);
 	console.log(moradoresSorteados);
 	console.log(vagasProcessadas);
-
-	// console.log(JSON.stringify(regrasEmbaralhadas));
+	console.log(Object.keys(vagasProcessadas).length)
 };
