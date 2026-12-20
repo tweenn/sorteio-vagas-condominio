@@ -3,53 +3,51 @@ import embaralhador from './embaralhador';
 import {
 	vagasCobertas,
 	vagasDescobertas,
+	vagasDuplasCobertas,
+	vagasDuplasDescobertas,
+	vagasDuplasMistas,
 	vagasPne,
 } from './processador-de-regras';
 
+let vagasEmbaralhadas: any;
+let regrasEmbaralhadas: any;
+let vagasOcupadas: number[];
+let moradoresSorteados: string[];
+let vagasProcessadas: any;
+
+const sortear = (
+	funcaoDeSorteio: any
+) => {
+	const resultados = funcaoDeSorteio(
+		vagasEmbaralhadas,
+		regrasEmbaralhadas,
+		vagasOcupadas,
+		moradoresSorteados,
+		vagasProcessadas
+	);
+
+	vagasOcupadas = resultados.vagasOcupadas;
+	moradoresSorteados = resultados.moradoresSorteados;
+	vagasProcessadas = resultados.vagasProcessadas;
+};
+
 export default () => {
-	let {
-		vagasEmbaralhadas,
-		regrasEmbaralhadas,
-		vagasOcupadas,
-		moradoresSorteados,
-		vagasProcessadas
-	} = embaralhador(500);
+	const dadosEmbaralhados = embaralhador(500);
 
-	let resultadoVagasPne = vagasPne(
-		vagasEmbaralhadas,
-		regrasEmbaralhadas,
-		vagasOcupadas,
-		moradoresSorteados,
-		vagasProcessadas
-	);
+	vagasEmbaralhadas = dadosEmbaralhados.vagasEmbaralhadas;
+	regrasEmbaralhadas = dadosEmbaralhados.regrasEmbaralhadas;
+	vagasOcupadas = dadosEmbaralhados.vagasOcupadas;
+	moradoresSorteados = dadosEmbaralhados.moradoresSorteados;
+	vagasProcessadas = dadosEmbaralhados.vagasProcessadas;
 
-	vagasOcupadas = resultadoVagasPne.vagasOcupadas;
-	moradoresSorteados = resultadoVagasPne.moradoresSorteados;
-	vagasProcessadas = resultadoVagasPne.vagasProcessadas;
-
-	let resultadoVagasDescobertas = vagasDescobertas(
-		vagasEmbaralhadas,
-		regrasEmbaralhadas,
-		vagasOcupadas,
-		moradoresSorteados,
-		vagasProcessadas
-	);
-
-	vagasOcupadas = resultadoVagasDescobertas.vagasOcupadas;
-	moradoresSorteados = resultadoVagasDescobertas.moradoresSorteados;
-	vagasProcessadas = resultadoVagasDescobertas.vagasProcessadas;
-
-	let resultadoVagasCobertas = vagasCobertas(
-		vagasEmbaralhadas,
-		regrasEmbaralhadas,
-		vagasOcupadas,
-		moradoresSorteados,
-		vagasProcessadas
-	);
-
-	vagasOcupadas = resultadoVagasCobertas.vagasOcupadas;
-	moradoresSorteados = resultadoVagasCobertas.moradoresSorteados;
-	vagasProcessadas = resultadoVagasCobertas.vagasProcessadas;
+	[
+		vagasPne,
+		vagasDuplasMistas,
+		vagasDuplasCobertas,
+		vagasDuplasDescobertas,
+		vagasDescobertas,
+		vagasCobertas,
+	].forEach(funcaoDeSorteio => { sortear(funcaoDeSorteio) });
 
 	console.log(vagasOcupadas);
 	console.log(moradoresSorteados);

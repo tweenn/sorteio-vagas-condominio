@@ -13,17 +13,17 @@ const vagasCobertas = (
 		.filter((moradorVagaCoberta: string) => {
 			return !moradoresSorteados.includes(moradorVagaCoberta);
 		});
-	
-	console.log(todasAsVagasCobertas.length, todosOsMoradoresDeVagasCobertas.length)
 
 	todasAsVagasCobertas
 		.forEach((vagaCoberta: number) => {
-			const morador = todosOsMoradoresDeVagasCobertas.shift();
-			vagasProcessadas[morador] = vagaCoberta;
-			vagasOcupadas.push(vagaCoberta);
-			moradoresSorteados.push(morador);
+			if (todosOsMoradoresDeVagasCobertas.length > 0) {
+				const morador = todosOsMoradoresDeVagasCobertas.shift();
+				vagasProcessadas[vagaCoberta] = morador;
+				vagasOcupadas.push(vagaCoberta);
+				moradoresSorteados.push(morador);
+			}
 		});
-	
+
 	return {
 		vagasOcupadas,
 		moradoresSorteados,

@@ -1,12 +1,20 @@
 export const regrasAdicionais = {
-	vagasDuplasMistas: [],
-	vagasDuplasCobertas: [],
-	vagasDuplasDescobertas: [],
+	vagasDuplasMistas: [
+		['310B', '1502A']
+	],
+	vagasDuplasCobertas: [
+		['606A', '608A'],
+		['706A', '708A'],
+		['806B', '808B'],
+	],
+	vagasDuplasDescobertas: [
+		['101B', '102B']
+	],
 	vagasPne: [
 		'1A',
 		'2B',
 		'3A',
-		'310B',
-		'1502A'
+		'1403A',
+		'708B'
 	]
 };

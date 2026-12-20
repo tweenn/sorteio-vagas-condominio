@@ -8,7 +8,7 @@ const random = (seed: number) => {
 };
 
 export const embaralhar = (array: any[], seed: number) => {
-	let m = array.length, t, i;
+	let m: any = array.length, t: any, i: any;
 	while (m) {
 		i = Math.floor(random(seed) * m--);
 
