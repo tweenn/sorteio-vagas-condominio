@@ -7,16 +7,14 @@ export const Sortear = () => {
 		window.REGRAS_SORTEIO = {
 			seed: {
 				isRandom: true,
-				value: 2500
+				value: 2500,
 			},
 			vagasDeInteresseDoCondominio: {
 				cobertas: [],
-				descobertas: []
+				descobertas: [],
 			},
 		};
 	}, []);
 
-	return (
-		<TabSorteio />
-	);
+	return <TabSorteio />;
 };

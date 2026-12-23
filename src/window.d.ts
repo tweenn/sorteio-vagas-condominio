@@ -1,3 +1,3 @@
 interface Window {
-	REGRAS_SORTEIO?: any
-};
+	REGRAS_SORTEIO?: any;
+}

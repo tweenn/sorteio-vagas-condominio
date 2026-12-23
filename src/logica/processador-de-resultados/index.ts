@@ -1,16 +1,12 @@
-import {
-	regras,
-	vagasCarro,
-	vagasPorPavimento
-} from '../../data/regras';
+import { regras, vagasCarro, vagasPorPavimento } from '../../data/regras';
 
 const resultadosReprocessados: any = {};
 const resultadosPorMorador: any = {};
 
 const processadorDeVagasDuplas = (vagasDuplas: any[]) => {
 	vagasDuplas.forEach((vagas: any) => {
-		let vagaFrente;
-		let vagaTras;
+		let vagaFrente: number;
+		let vagaTras: number;
 
 		if (Array.isArray(vagas)) {
 			vagaFrente = vagas[0];
@@ -41,69 +37,66 @@ const processadorDeVagasDuplas = (vagasDuplas: any[]) => {
 
 const processadorDeDuplas = (parcerias: any[]) => {
 	parcerias.forEach((moradores: any[]) => {
-		const vagaCarroFrente = resultadosPorMorador[
-			moradores[0]
-		];
-		const vagaCarroTras = resultadosPorMorador[
-			moradores[1]
-		];
+		const vagaCarroFrente = resultadosPorMorador[moradores[0]];
+		const vagaCarroTras = resultadosPorMorador[moradores[1]];
 
 		const dadosMoradorFrente = resultadosReprocessados[vagaCarroFrente];
 
 		if (dadosMoradorFrente?.parceiro?.apartamento === moradores[1]) {
-			resultadosReprocessados[vagaCarroFrente].tipoParceria = 'parceria fixa';
-			resultadosReprocessados[vagaCarroTras].tipoParceria = 'parceria fixa';
+			resultadosReprocessados[vagaCarroFrente].tipoParceria =
+				'parceria fixa';
+			resultadosReprocessados[vagaCarroTras].tipoParceria =
+				'parceria fixa';
 		}
 	});
 };
 
 export const processadorDeResultados = (resultados: any) => {
-	Object.entries(resultados)
-		.forEach(([vaga, apartamento]: any) => {
-			const ehVagaCoberta = vaga.includes('pne')
-				? false
-				: regras.vagasCobertas?.includes(apartamento);
+	Object.entries(resultados).forEach(([vaga, apartamento]: any) => {
+		const ehVagaCoberta = vaga.includes('pne')
+			? false
+			: regras.vagasCobertas?.includes(apartamento);
 
-			const bloco = apartamento.includes('A')
-				? 'A - Caminho'
-				: 'B - Destino'
-			
-			const unidade = `${apartamento}`
-				.replace('A', '')
-				.replace('B', '');
-			
-			let pavimento = 'Térreo';
+		const bloco = apartamento.includes('A') ? 'A - Caminho' : 'B - Destino';
 
-			for (let i = 0; i < vagasPorPavimento.length; i++) {
-				const regra = vagasPorPavimento[i];
+		const unidade = `${apartamento}`.replace('A', '').replace('B', '');
 
-				if ((vaga >= regra.vagas.carro.primeira) && (vaga <= regra.vagas.carro.ultima)) {
-					pavimento = regra.pavimento;
-					i = vagasPorPavimento.length;
-				}
+		let pavimento = 'Térreo';
+
+		for (let i = 0; i < vagasPorPavimento.length; i++) {
+			const regra = vagasPorPavimento[i];
+
+			if (
+				vaga >= regra.vagas.carro.primeira &&
+				vaga <= regra.vagas.carro.ultima
+			) {
+				pavimento = regra.pavimento;
+				i = vagasPorPavimento.length;
 			}
+		}
 
-			resultadosReprocessados[vaga] = {
-				tipo: 'comum',
-				pavimento,
-				parceiro: undefined,
-				tipoParceria: 'aleatório',
-				vaga,
-				apartamento,
-				bloco,
-				unidade,
-				ehVagaCoberta,
-			};
-		});
-	
+		resultadosReprocessados[vaga] = {
+			tipo: 'comum',
+			pavimento,
+			parceiro: undefined,
+			tipoParceria: 'aleatório',
+			vaga,
+			apartamento,
+			bloco,
+			unidade,
+			ehVagaCoberta,
+		};
+	});
+
 	processadorDeVagasDuplas(vagasCarro.vagasDuplasCobertas);
 	processadorDeVagasDuplas(vagasCarro.vagasDuplasDescobertas);
 	processadorDeVagasDuplas(vagasCarro.vagasDuplasMistas);
 
-	Object.entries(resultadosReprocessados)
-		.forEach(([vaga, dadosMorador]: any) => {
+	Object.entries(resultadosReprocessados).forEach(
+		([vaga, dadosMorador]: any) => {
 			resultadosPorMorador[dadosMorador.apartamento] = vaga;
-		});
+		}
+	);
 
 	processadorDeDuplas(regras.vagasDuplasCobertas);
 	processadorDeDuplas(regras.vagasDuplasDescobertas);
@@ -112,4 +105,4 @@ export const processadorDeResultados = (resultados: any) => {
 	return resultadosReprocessados;
 };
 
-export default processadorDeResultados
+export default processadorDeResultados;

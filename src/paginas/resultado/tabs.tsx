@@ -1,32 +1,38 @@
+import Box from '@mui/material/Box';
+import Tab from '@mui/material/Tab';
+import Tabs from '@mui/material/Tabs';
 import { useState } from 'preact/hooks';
 
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import Box from '@mui/material/Box';
-
-import { TabelaResultadoCarros } from './tabela-resultados';
-import { Mapas } from './mapas';
 import { Configuracao } from './configuracao';
+import { Mapas } from './mapas';
+import { TabelaResultadoCarros } from './tabela-resultados';
 
 interface TabPanelProps {
 	children?: React.ReactNode;
 	index: number;
 	value: number;
-};
+}
 
 const CustomTabPanel = (props: TabPanelProps) => {
 	const { children, value, index, ...other } = props;
 
 	return (
 		<div
-			role="tabpanel"
+			role='tabpanel'
 			hidden={value !== index}
-			tabIndex={0}
 			id={`tabpanel-resultados-${index}`}
 			aria-labelledby={`tab-resultados-${index}`}
 			{...other}
 		>
-			{value === index && <Box sx={{ pt: 3 }}>{children}</Box>}
+			{value === index && (
+				<Box
+					sx={{
+						pt: 3,
+					}}
+				>
+					{children}
+				</Box>
+			)}
 		</div>
 	);
 };
@@ -38,10 +44,7 @@ const a11yProps = (index: number) => {
 	};
 };
 
-export const TabsResultados = ({
-	resultados = {},
-	regras = {}
-}: any) => {
+export const TabsResultados = ({ resultados = {}, regras = {} }: any) => {
 	const [value, setValue] = useState(0);
 
 	const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -49,13 +52,26 @@ export const TabsResultados = ({
 	};
 
 	return (
-		<Box sx={{ width: '100%' }}>
-			<Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-				<Tabs value={value} onChange={handleChange} aria-label="tab de resultados">
-					<Tab label="Resultado Carros" {...a11yProps(0)} />
-					<Tab label="Resultado Motos" {...a11yProps(1)} />
-					<Tab label="Mapas" {...a11yProps(2)} />
-					<Tab label="Configuração" {...a11yProps(3)} />
+		<Box
+			sx={{
+				width: '100%',
+			}}
+		>
+			<Box
+				sx={{
+					borderBottom: 1,
+					borderColor: 'divider',
+				}}
+			>
+				<Tabs
+					value={value}
+					onChange={handleChange}
+					aria-label='tab de resultados'
+				>
+					<Tab label='Resultado Carros' {...a11yProps(0)} />
+					<Tab label='Resultado Motos' {...a11yProps(1)} />
+					<Tab label='Mapas' {...a11yProps(2)} />
+					<Tab label='Configuração' {...a11yProps(3)} />
 				</Tabs>
 			</Box>
 			<CustomTabPanel value={value} index={0}>

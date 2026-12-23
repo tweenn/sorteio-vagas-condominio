@@ -20,7 +20,7 @@ vagas = new Array(49).fill(3).map((value, index) => value + index);
 vagas = new Array(27)
 	.fill(new Array(2).fill(54))
 	.map((value, index) =>
-		value.map((subValue, subIndex) => subValue + index * 2 + subIndex),
+		value.map((subValue, subIndex) => subValue + index * 2 + subIndex)
 	);
 ```
 
@@ -32,7 +32,7 @@ vagas = new Array(27)
 vagas = new Array(27)
 	.fill(new Array(2).fill(108))
 	.map((value, index) =>
-		value.map((subValue, subIndex) => subValue + index * 2 + subIndex),
+		value.map((subValue, subIndex) => subValue + index * 2 + subIndex)
 	);
 ```
 
@@ -44,7 +44,7 @@ vagas = new Array(27)
 vagas = new Array(27)
 	.fill(new Array(2).fill(164))
 	.map((value, index) =>
-		value.map((subValue, subIndex) => subValue + index * 2 + subIndex),
+		value.map((subValue, subIndex) => subValue + index * 2 + subIndex)
 	);
 ```
 
@@ -58,7 +58,7 @@ vagas = new Array(27)
 vagas = new Array(8)
 	.fill(new Array(2).fill(260))
 	.map((value, index) =>
-		value.map((subValue, subIndex) => subValue + index * 2 + subIndex),
+		value.map((subValue, subIndex) => subValue + index * 2 + subIndex)
 	);
 ```
 
@@ -84,7 +84,7 @@ vagas = new Array(6)
 vagas = new Array(14)
 	.fill(new Array(2).fill(232))
 	.map((value, index) =>
-		value.map((subValue, subIndex) => subValue + index * 2 + subIndex),
+		value.map((subValue, subIndex) => subValue + index * 2 + subIndex)
 	);
 ```
 
@@ -103,6 +103,6 @@ vagas = new Array(7).fill(298).map((value, index) => value + index);
 vagas = new Array(2)
 	.fill(new Array(2).fill(294))
 	.map((value, index) =>
-		value.map((subValue, subIndex) => subValue + index * 2 + subIndex),
+		value.map((subValue, subIndex) => subValue + index * 2 + subIndex)
 	);
 ```

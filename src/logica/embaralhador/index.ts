@@ -1,8 +1,4 @@
-import {
-	regras,
-	vagasCarro
-} from '../../data/regras';
-
+import { regras, vagasCarro } from '../../data/regras';
 import { embaralhador } from './embaralhador';
 
 // import { regrasAdicionais } from '../../data/regras-adicionais';
@@ -17,7 +13,9 @@ const embaralharRegra = (regra: any = {}) => {
 		let processedValue = value;
 
 		if (Array.isArray(value[0])) {
-			processedValue = value.map((subValue: any[]) => embaralhamento(subValue));
+			processedValue = value.map((subValue: any[]) =>
+				embaralhamento(subValue)
+			);
 		}
 		regrasEmbaralhadas[key] = embaralhamento(processedValue);
 	});
@@ -34,19 +32,17 @@ export default (overwrittenSeed?: number, regrasDoUsuario: any = {}) => {
 		Object.assign(
 			regras,
 			// regrasAdicionais,
-			regrasDoUsuario,
+			regrasDoUsuario
 		)
 	);
 
-	const vagasEmbaralhadas: any = embaralharRegra(
-		structuredClone(vagasCarro)
-	);
+	const vagasEmbaralhadas: any = embaralharRegra(structuredClone(vagasCarro));
 	const regrasEmbaralhadas: any = embaralharRegra(
 		structuredClone(regrasDesembaralhadas)
 	);
 	const vagasOcupadas: number[] = [];
 	const moradoresSorteados: string[] = [];
-	const vagasProcessadas: any = {}
+	const vagasProcessadas: any = {};
 
 	return {
 		regrasDesembaralhadas,
@@ -54,6 +50,6 @@ export default (overwrittenSeed?: number, regrasDoUsuario: any = {}) => {
 		regrasEmbaralhadas,
 		vagasOcupadas,
 		moradoresSorteados,
-		vagasProcessadas
+		vagasProcessadas,
 	};
 };

@@ -1,9 +1,9 @@
 import vagasCobertas from './vagas-cobertas';
 import vagasDescobertas from './vagas-descobertas';
-import vagasPne from './vagas-pne';
 import vagasDuplasCobertas from './vagas-duplas-cobertas';
 import vagasDuplasDescobertas from './vagas-duplas-descobertas';
 import vagasDuplasMistas from './vagas-duplas-mistas';
+import vagasPne from './vagas-pne';
 
 export {
 	vagasCobertas,
@@ -11,5 +11,5 @@ export {
 	vagasDuplasCobertas,
 	vagasDuplasDescobertas,
 	vagasDuplasMistas,
-	vagasPne
+	vagasPne,
 };

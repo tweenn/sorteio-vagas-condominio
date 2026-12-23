@@ -8,7 +8,9 @@ const randomizador = (seed: number) => {
 };
 
 export const embaralhador = (array: any[], seed: number) => {
-	let m: any = array.length, t: any, i: any;
+	let m: any = array.length,
+		t: any,
+		i: any;
 	while (m) {
 		i = Math.floor(randomizador(seed) * m--);
 
@@ -17,7 +19,7 @@ export const embaralhador = (array: any[], seed: number) => {
 		array[m] = array[i];
 		array[i] = t;
 		++seed;
-	};
+	}
 
 	return array;
 };

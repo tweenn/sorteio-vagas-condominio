@@ -14,7 +14,10 @@ processaApartamento = (prefixo, torre, apto, index) => {
 	return apartamento;
 };
 
-torres = ['A', 'B'];
+torres = [
+	'A',
+	'B',
+];
 
 apartamentos = new Array(10).fill(1);
 ```
@@ -26,9 +29,11 @@ andares = new Array(6).fill(0).map((andar, index) => andar + index);
 
 vagas = torres.flatMap((torre) => {
 	return andares.flatMap((andar, indexAndar) => {
-		return [...apartamentos]
+		return [
+			...apartamentos,
+		]
 			.map((apartamento, index) =>
-				processaApartamento(andar, torre, apartamento, index),
+				processaApartamento(andar, torre, apartamento, index)
 			)
 			.filter((vaga) => {
 				return ![
@@ -51,9 +56,11 @@ andares = new Array(11).fill(5).map((andar, index) => andar + index);
 
 vagas = torres.flatMap((torre) => {
 	return andares.flatMap((andar, indexAndar) => {
-		return [...apartamentos]
+		return [
+			...apartamentos,
+		]
 			.map((apartamento, index) =>
-				processaApartamento(andar, torre, apartamento, index),
+				processaApartamento(andar, torre, apartamento, index)
 			)
 			.filter((vaga) => {
 				return ![

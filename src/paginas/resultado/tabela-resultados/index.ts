@@ -1,1 +1,1 @@
-export * from './carros'
+export * from './carros';

@@ -5,15 +5,24 @@ const vagasPne = (
 	moradoresSorteados: string[],
 	vagasProcessadas: any
 ) => {
-	const vagasPne = [...vagasEmbaralhadas.vagasPne];
-	const moradoresVagasPne = [...regrasEmbaralhadas.vagasPne];
+	const vagasPne = [
+		...vagasEmbaralhadas.vagasPne,
+	];
+	const moradoresVagasPne = [
+		...regrasEmbaralhadas.vagasPne,
+	];
 	const vagasDeInteresseDoCondominio = {
-		cobertas: [...regrasEmbaralhadas.vagasDeInteresseDoCondominio.cobertas],
-		descobertas: [...regrasEmbaralhadas.vagasDeInteresseDoCondominio.descobertas],
+		cobertas: [
+			...regrasEmbaralhadas.vagasDeInteresseDoCondominio.cobertas,
+		],
+		descobertas: [
+			...regrasEmbaralhadas.vagasDeInteresseDoCondominio.descobertas,
+		],
 	};
 
 	const todosOsMoradoresDeVagasCobertas = regrasEmbaralhadas.vagasCobertas;
-	const todosOsMoradoresDeVagasDescobertas = regrasEmbaralhadas.vagasDescobertas;
+	const todosOsMoradoresDeVagasDescobertas =
+		regrasEmbaralhadas.vagasDescobertas;
 
 	vagasPne.forEach((vaga: number) => {
 		const morador = moradoresVagasPne.shift();
@@ -30,14 +39,14 @@ const vagasPne = (
 			vagasProcessadas[vaga] = 'condomínio';
 			vagasOcupadas.push(vaga);
 		} else {
-			console.log('Algo deu errado no sorteio PNE', morador)
+			console.log('Algo deu errado no sorteio PNE', morador);
 		}
 	});
 
 	return {
 		vagasOcupadas,
 		moradoresSorteados,
-		vagasProcessadas
+		vagasProcessadas,
 	};
 };
 

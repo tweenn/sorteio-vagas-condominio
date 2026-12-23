@@ -5,10 +5,14 @@ import { VagasInteresseCondominio } from './vagas-condominio';
 
 export const Outros = () => {
 	return (
-		<Box sx={{px: 4}}>
+		<Box
+			sx={{
+				px: 4,
+			}}
+		>
 			<ControladorSeed />
 
 			<VagasInteresseCondominio />
 		</Box>
 	);
-}
+};

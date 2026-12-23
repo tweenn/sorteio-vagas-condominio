@@ -5,8 +5,8 @@ const vagasDuplasMistas = (
 	moradoresSorteados: string[],
 	vagasProcessadas: any
 ) => {
-	const todasAsVagasDuplasMistas = vagasEmbaralhadas.vagasDuplasMistas
-		.filter((vagaDuplaDescoberta: any) => {
+	const todasAsVagasDuplasMistas = vagasEmbaralhadas.vagasDuplasMistas.filter(
+		(vagaDuplaDescoberta: any) => {
 			const vagaCoberta = vagaDuplaDescoberta.coberta;
 			const vagaDescoberta = vagaDuplaDescoberta.descoberta;
 
@@ -18,28 +18,37 @@ const vagasDuplasMistas = (
 			 * já que se passado diretamente, o valor da vaga sorteada seria
 			 * retornado e as vagas disponíveis ficariam de fora
 			 */
-			return !(vagasOcupadas.includes(vagaCoberta) || vagasOcupadas.includes(vagaDescoberta));
-		});
-	const todosOsMoradoresDeVagasDuplasMistas = regrasEmbaralhadas.vagasDuplasMistas
-		.filter((moradorVagaDuplaMista: string[]) => {
-			const foiSorteado = moradorVagaDuplaMista.reduce((acumulador, valor) => {
-				if (moradoresSorteados.includes(valor)) {
-					acumulador = true;
-				}
+			return !(
+				vagasOcupadas.includes(vagaCoberta) ||
+				vagasOcupadas.includes(vagaDescoberta)
+			);
+		}
+	);
+	const todosOsMoradoresDeVagasDuplasMistas =
+		regrasEmbaralhadas.vagasDuplasMistas.filter(
+			(moradorVagaDuplaMista: string[]) => {
+				const foiSorteado = moradorVagaDuplaMista.reduce(
+					(acumulador, valor) => {
+						if (moradoresSorteados.includes(valor)) {
+							acumulador = true;
+						}
 
-				return acumulador;
-			}, false);
+						return acumulador;
+					},
+					false
+				);
 
-			/**
-			 * Como filtros funcionam da seguinte forma:
-			 * Verdadeiro retorna o valor
-			 * Falso remove o valor do array
-			 * Caso o morador tenha sido sorteada, o valor tem que ser invertido
-			 * já que se passado diretamente, o valor do morador sorteado seria
-			 * retornado e os moradores disponíveis ficariam de fora
-			 */
-			return !foiSorteado;
-		});
+				/**
+				 * Como filtros funcionam da seguinte forma:
+				 * Verdadeiro retorna o valor
+				 * Falso remove o valor do array
+				 * Caso o morador tenha sido sorteada, o valor tem que ser invertido
+				 * já que se passado diretamente, o valor do morador sorteado seria
+				 * retornado e os moradores disponíveis ficariam de fora
+				 */
+				return !foiSorteado;
+			}
+		);
 
 	todosOsMoradoresDeVagasDuplasMistas.forEach((moradores: string[]) => {
 		if (todasAsVagasDuplasMistas.length > 0) {
@@ -64,7 +73,7 @@ const vagasDuplasMistas = (
 		vagasOcupadas,
 		moradoresSorteados,
 		vagasProcessadas,
-	}
+	};
 };
 
 export default vagasDuplasMistas;

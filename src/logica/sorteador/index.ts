@@ -1,7 +1,6 @@
 import LZString from 'lz-string';
 
 import embaralhador from '../embaralhador';
-
 import {
 	vagasCobertas,
 	vagasDescobertas,
@@ -17,9 +16,7 @@ let vagasOcupadas: number[];
 let moradoresSorteados: string[];
 let vagasProcessadas: any;
 
-const sortear = (
-	funcaoDeSorteio: any
-) => {
+const sortear = (funcaoDeSorteio: any) => {
 	const resultados = funcaoDeSorteio(
 		vagasEmbaralhadas,
 		regrasEmbaralhadas,
@@ -36,9 +33,11 @@ const sortear = (
 export default (seed = 20, regrasDoUsuario: any = {}) => {
 	const dadosEmbaralhados = embaralhador(seed, regrasDoUsuario);
 
-	const regrasDesembaralhadas = { ...dadosEmbaralhados.regrasDesembaralhadas };
-	delete (regrasDesembaralhadas.vagasCobertas);
-	delete (regrasDesembaralhadas.vagasDescobertas);
+	const regrasDesembaralhadas = {
+		...dadosEmbaralhados.regrasDesembaralhadas,
+	};
+	delete regrasDesembaralhadas.vagasCobertas;
+	delete regrasDesembaralhadas.vagasDescobertas;
 
 	vagasEmbaralhadas = dadosEmbaralhados.vagasEmbaralhadas;
 	regrasEmbaralhadas = dadosEmbaralhados.regrasEmbaralhadas;
@@ -53,19 +52,19 @@ export default (seed = 20, regrasDoUsuario: any = {}) => {
 		vagasDuplasDescobertas,
 		vagasDescobertas,
 		vagasCobertas,
-	].forEach(funcaoDeSorteio => { sortear(funcaoDeSorteio) });
+	].forEach((funcaoDeSorteio) => {
+		sortear(funcaoDeSorteio);
+	});
 
 	const toEncode = LZString.compressToEncodedURIComponent(
-		JSON.stringify(
-			{
-				seed,
-				regras: regrasDesembaralhadas
-			}
-		)
+		JSON.stringify({
+			seed,
+			regras: regrasDesembaralhadas,
+		})
 	);
 
 	return {
 		vagasProcessadas,
-		codigo: toEncode
+		codigo: toEncode,
 	};
 };
