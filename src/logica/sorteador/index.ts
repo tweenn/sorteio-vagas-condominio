@@ -1,4 +1,6 @@
-import embaralhador from './embaralhador';
+import LZString from 'lz-string';
+
+import embaralhador from '../embaralhador';
 
 import {
 	vagasCobertas,
@@ -7,7 +9,7 @@ import {
 	vagasDuplasDescobertas,
 	vagasDuplasMistas,
 	vagasPne,
-} from './processador-de-regras';
+} from '../processador-de-regras';
 
 let vagasEmbaralhadas: any;
 let regrasEmbaralhadas: any;
@@ -31,8 +33,12 @@ const sortear = (
 	vagasProcessadas = resultados.vagasProcessadas;
 };
 
-export default () => {
-	const dadosEmbaralhados = embaralhador(500);
+export default (seed = 20, regrasDoUsuario: any = {}) => {
+	const dadosEmbaralhados = embaralhador(seed, regrasDoUsuario);
+
+	const regrasDesembaralhadas = { ...dadosEmbaralhados.regrasDesembaralhadas };
+	delete (regrasDesembaralhadas.vagasCobertas);
+	delete (regrasDesembaralhadas.vagasDescobertas);
 
 	vagasEmbaralhadas = dadosEmbaralhados.vagasEmbaralhadas;
 	regrasEmbaralhadas = dadosEmbaralhados.regrasEmbaralhadas;
@@ -49,8 +55,17 @@ export default () => {
 		vagasCobertas,
 	].forEach(funcaoDeSorteio => { sortear(funcaoDeSorteio) });
 
-	console.log(vagasOcupadas);
-	console.log(moradoresSorteados);
-	console.log(vagasProcessadas);
-	console.log(Object.keys(vagasProcessadas).length)
+	const toEncode = LZString.compressToEncodedURIComponent(
+		JSON.stringify(
+			{
+				seed,
+				regras: regrasDesembaralhadas
+			}
+		)
+	);
+
+	return {
+		vagasProcessadas,
+		codigo: toEncode
+	};
 };

@@ -11,9 +11,20 @@
 		"test:lint": "npx @biomejs/biome lint",
 		"test:check": "npx @biomejs/biome check"
 	},
+	"alias": {
+		"react": "preact/compat",
+		"react-dom": "preact/compat",
+		"react-dom/test-utils": "preact/test-utils",
+		"react/jsx-runtime": "preact/jsx-runtime"
+	},
 	"dependencies": {
+		"@mui/icons-material": "^9.6.0",
 		"@mui/material": "9.6.0",
-		"preact": "11.3.0"
+		"@mui/styled-engine": "^9.6.0",
+		"lz-string": "1.5.0",
+		"preact": "11.3.0",
+		"preact-iso": "2.12.2",
+		"preact-router": "4.1.2"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",
@@ -22,7 +33,7 @@
 		"@vitejs/devtools": "0.9.2",
 		"@vitejs/devtools-rolldown": "0.9.2",
 		"@vitejs/devtools-vite": "0.9.2",
-		"typescript": "~7.0.2",
+		"typescript": "7.0.2",
 		"vite": "8.4.3"
 	},
 	"pnpm": {

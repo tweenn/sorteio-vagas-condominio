@@ -5,11 +5,11 @@ const vagasPne = (
 	moradoresSorteados: string[],
 	vagasProcessadas: any
 ) => {
-	const vagasPne = vagasEmbaralhadas.vagasPne;
-	const moradoresVagasPne = regrasEmbaralhadas.vagasPne;
-	const vagasReservadasCondominio = {
-		cobertas: vagasEmbaralhadas.reservadasCondominio.cobertas,
-		descobertas: vagasEmbaralhadas.reservadasCondominio.descobertas,
+	const vagasPne = [...vagasEmbaralhadas.vagasPne];
+	const moradoresVagasPne = [...regrasEmbaralhadas.vagasPne];
+	const vagasDeInteresseDoCondominio = {
+		cobertas: [...regrasEmbaralhadas.vagasDeInteresseDoCondominio.cobertas],
+		descobertas: [...regrasEmbaralhadas.vagasDeInteresseDoCondominio.descobertas],
 	};
 
 	const todosOsMoradoresDeVagasCobertas = regrasEmbaralhadas.vagasCobertas;
@@ -22,11 +22,11 @@ const vagasPne = (
 		moradoresSorteados.push(morador);
 
 		if (todosOsMoradoresDeVagasCobertas.includes(morador)) {
-			const vaga = vagasReservadasCondominio.cobertas.shift();
+			const vaga = vagasDeInteresseDoCondominio.cobertas.shift();
 			vagasProcessadas[vaga] = 'condomínio';
 			vagasOcupadas.push(vaga);
 		} else if (todosOsMoradoresDeVagasDescobertas.includes(morador)) {
-			const vaga = vagasReservadasCondominio.descobertas.shift();
+			const vaga = vagasDeInteresseDoCondominio.descobertas.shift();
 			vagasProcessadas[vaga] = 'condomínio';
 			vagasOcupadas.push(vaga);
 		} else {

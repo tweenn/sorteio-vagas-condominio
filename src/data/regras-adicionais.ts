@@ -16,5 +16,13 @@ export const regrasAdicionais = {
 		'3A',
 		'1403A',
 		'708B'
-	]
+	],
+	vagasDeInteresseDoCondominio: {
+		cobertas: [
+			53, 52, 1, 2,
+		],
+		descobertas: [
+			51, 50, 49, 48,
+		]
+	},
 };

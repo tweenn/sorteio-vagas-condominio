@@ -1,14 +1,14 @@
 import {
 	regras,
 	vagasCarro
-} from './data/regras';
+} from '../../data/regras';
 
-import { embaralhar } from './data/random-seed';
+import { embaralhador } from './embaralhador';
 
-import { regrasAdicionais } from './data/regras-adicionais';
+// import { regrasAdicionais } from '../../data/regras-adicionais';
 
 let seed = 20;
-const embaralhamento = (array: any[]) => embaralhar(array, seed);
+const embaralhamento = (array: any[]) => embaralhador(array, seed);
 
 const embaralharRegra = (regra: any = {}) => {
 	const regrasEmbaralhadas: any = {};
@@ -23,26 +23,33 @@ const embaralharRegra = (regra: any = {}) => {
 	});
 
 	return regrasEmbaralhadas;
-}
+};
 
 export default (overwrittenSeed?: number, regrasDoUsuario: any = {}) => {
 	if (overwrittenSeed) {
 		seed = overwrittenSeed;
 	}
 
-	const regrasFinais = {
-		...regras,
-		...regrasAdicionais, // Deletar depois
-		...regrasDoUsuario,
-	};
-	
-	const vagasEmbaralhadas: any = embaralharRegra(vagasCarro);
-	const regrasEmbaralhadas: any = embaralharRegra(regrasFinais);
+	const regrasDesembaralhadas = structuredClone(
+		Object.assign(
+			regras,
+			// regrasAdicionais,
+			regrasDoUsuario,
+		)
+	);
+
+	const vagasEmbaralhadas: any = embaralharRegra(
+		structuredClone(vagasCarro)
+	);
+	const regrasEmbaralhadas: any = embaralharRegra(
+		structuredClone(regrasDesembaralhadas)
+	);
 	const vagasOcupadas: number[] = [];
 	const moradoresSorteados: string[] = [];
 	const vagasProcessadas: any = {}
 
 	return {
+		regrasDesembaralhadas,
 		vagasEmbaralhadas,
 		regrasEmbaralhadas,
 		vagasOcupadas,
