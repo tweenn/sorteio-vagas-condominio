@@ -2,6 +2,7 @@ import { ErrorBoundary, LocationProvider, Router, Route } from 'preact-iso';
 
 import { Home } from './paginas/home';
 import { Resultado } from './paginas/resultado';
+import { Sortear } from './paginas/sortear';
 import { Navegacao } from './paginas/componentes/navegacao';
 
 import Box from '@mui/material/Box';
@@ -18,6 +19,7 @@ export const App = () => {
 						onLoadEnd={(url) => console.log('Finished loading', url)}
 					>
 						<Route path='/resultado/:regras' component={Resultado} />
+						<Route path='/sortear' component={Sortear} />
 						<Route default component={Home} />
 					</Router>
 				</Box>

@@ -4,7 +4,7 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 
-import { TabelaResultados } from './tabela-resultados';
+import { TabelaResultadoCarros } from './tabela-resultados';
 import { Mapas } from './mapas';
 import { Configuracao } from './configuracao';
 
@@ -53,17 +53,21 @@ export const TabsResultados = ({
 			<Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
 				<Tabs value={value} onChange={handleChange} aria-label="tab de resultados">
 					<Tab label="Resultado Carros" {...a11yProps(0)} />
-					<Tab label="Mapas" {...a11yProps(1)} />
-					<Tab label="Configuração" {...a11yProps(2)} />
+					<Tab label="Resultado Motos" {...a11yProps(1)} />
+					<Tab label="Mapas" {...a11yProps(2)} />
+					<Tab label="Configuração" {...a11yProps(3)} />
 				</Tabs>
 			</Box>
 			<CustomTabPanel value={value} index={0}>
-				<TabelaResultados resultados={resultados} />
+				<TabelaResultadoCarros resultados={resultados} />
 			</CustomTabPanel>
 			<CustomTabPanel value={value} index={1}>
-				<Mapas resultados={resultados} />
+				<p>Te devo uma tabela bonita</p>
 			</CustomTabPanel>
 			<CustomTabPanel value={value} index={2}>
+				<Mapas resultados={resultados} />
+			</CustomTabPanel>
+			<CustomTabPanel value={value} index={3}>
 				<Configuracao regras={regras} />
 			</CustomTabPanel>
 		</Box>

@@ -10,7 +10,7 @@ import Paper from '@mui/material/Paper';
 
 import Box from '@mui/material/Box';
 
-export const TabelaResultados = ({
+export const TabelaResultadoCarros = ({
 	resultados = {}
 }: any) => {
 	const [dadosTabela, setDadosTabel]: any[] = useState([]);

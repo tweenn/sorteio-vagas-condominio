@@ -1,6 +1,9 @@
+import Box from '@mui/material/Box';
 
 export const Home = () => {
 	return (
-		<h1>Look at the console</h1>
+		<Box sx={{ width: '100%' }}>
+			<h1>Sobre:</h1>
+		</Box>
 	);
 };

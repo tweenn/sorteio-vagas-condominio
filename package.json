@@ -18,6 +18,7 @@
 		"react/jsx-runtime": "preact/jsx-runtime"
 	},
 	"dependencies": {
+		"@base-ui/react": "^1.10.0",
 		"@mui/icons-material": "^9.6.0",
 		"@mui/material": "9.6.0",
 		"@mui/styled-engine": "^9.6.0",

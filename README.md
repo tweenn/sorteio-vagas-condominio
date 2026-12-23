@@ -1,3 +1,5 @@
 # sorteio-vagas-condominio
 
 Um software open source para sorteio de vagas de condomínio
+
+http://localhost:5173/resultado/N4IgzgphAmIFwCYCsAGFAaEAnCBzLAhmPKAG4G5EAiArgA4A2RAsgJZgAuR8A2jyAGYAjCgBCITENQIAgiAC68zOUphajIgGEA9gCMIWLsTh8QANhRm5mCwA45S-gHZL1kC-sL0-W5fGZfW3FFZQpqeiY1CDAAYz0DI15+ESF-EBEEYKUQFSIABQA7CF4QTIl0gBYUATcPNJryoQdQ1SoIAEkCjgNoyCptHQLobQBbVgLWbRIQOP1DbhMkAXQkBHQhdARs6GjZhIWeJA3UdAqATlPbeQBfW6A
